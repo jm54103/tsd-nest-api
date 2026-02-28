@@ -112,12 +112,18 @@ CREATE TABLE user_activity_logs (
 -- ==========================================
 -- 8. การเพิ่มข้อมูลเบื้องต้น (Initial Seed Data)
 -- ==========================================
-INSERT INTO user_groups (group_name, description) VALUES ('Administrator', 'Super user');
+
+INSERT INTO user_groups (group_name, description) VALUES ('ADMINISTRATOR', 'Super user');
+INSERT INTO user_groups (group_name, description) VALUES ('SECURITY', 'IT Security');
+INSERT INTO user_groups (group_name, description) VALUES ('ANALYZE', 'Analyst');
+INSERT INTO user_groups (group_name, description) VALUES ('RETAIL', 'Retail & Branch Support Officer');
+
 
 INSERT INTO system_parameters (param_key, param_value, description) VALUES 
 ('MAX_LOGIN_ATTEMPTS', '5', 'จำนวนครั้งที่กรอกผิดก่อนล็อก'),
 ('LOCKOUT_DURATION_MIN', '30', 'เวลาที่ล็อกบัญชี (นาที)'),
-('SESSION_TIMEOUT_SEC', '3600', 'เวลาที่เซสชันหมดอายุ (วินาที)');
+('SESSION_TIMEOUT_SEC', '3600', 'เวลาที่เซสชันหมดอายุ (วินาที)')
+('MAX_DEVICE_SESSIONS', '3','จำกัดจำนวน device สูงสุด');
 
 -- สร้าง Index เพื่อความเร็วในการตรวจสอบ Login และ Session
 CREATE INDEX idx_users_login ON users(username, status) WHERE is_active = TRUE;
